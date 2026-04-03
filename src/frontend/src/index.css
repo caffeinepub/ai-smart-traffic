@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Dark government/tactical theme - OKLCH tokens */
+    --background: 0.12 0.005 240;
+    --foreground: 0.95 0.01 220;
+    --card: 0.16 0.008 240;
+    --card-foreground: 0.95 0.01 220;
+    --popover: 0.18 0.008 240;
+    --popover-foreground: 0.95 0.01 220;
+    --primary: 0.72 0.18 145;
+    --primary-foreground: 0.1 0.005 240;
+    --secondary: 0.22 0.01 240;
+    --secondary-foreground: 0.85 0.01 220;
+    --muted: 0.2 0.008 240;
+    --muted-foreground: 0.55 0.01 240;
+    --accent: 0.28 0.012 240;
+    --accent-foreground: 0.95 0.01 220;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0.005 0;
+    --border: 0.28 0.01 240;
+    --input: 0.22 0.01 240;
+    --ring: 0.72 0.18 145;
+    --chart-1: 0.72 0.18 145;
+    --chart-2: 0.62 0.22 25;
+    --chart-3: 0.78 0.2 75;
+    --chart-4: 0.55 0.18 260;
+    --chart-5: 0.65 0.15 200;
+    --sidebar: 0.14 0.006 240;
+    --sidebar-foreground: 0.85 0.01 220;
+    --sidebar-primary: 0.72 0.18 145;
+    --sidebar-primary-foreground: 0.1 0.005 240;
+    --sidebar-accent: 0.22 0.01 240;
+    --sidebar-accent-foreground: 0.85 0.01 220;
+    --sidebar-border: 0.25 0.01 240;
+    --sidebar-ring: 0.72 0.18 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    min-height: 100vh;
+  }
+}
+
+/* Traffic signal glow effects */
+.signal-glow-red {
+  filter: drop-shadow(0 0 8px oklch(0.62 0.22 25));
+}
+.signal-glow-green {
+  filter: drop-shadow(0 0 8px oklch(0.72 0.18 145));
+}
+.signal-glow-yellow {
+  filter: drop-shadow(0 0 8px oklch(0.78 0.2 75));
+}
+
+@keyframes pulse-red {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes pulse-green {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes emergency-flash {
+  0%,
+  100% {
+    background-color: oklch(0.62 0.22 25 / 0.9);
+  }
+  50% {
+    background-color: oklch(0.62 0.22 25 / 0.3);
+  }
+}
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 1s ease-in-out infinite;
+}
+.animate-pulse-green {
+  animation: pulse-green 1.5s ease-in-out infinite;
+}
+.animate-emergency {
+  animation: emergency-flash 0.8s ease-in-out infinite;
+}
+.animate-eq {
+  animation: eq-bar 0.6s ease-in-out infinite;
+}
+.animate-scan {
+  animation: scan-line 3s linear infinite;
+}
